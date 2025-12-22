@@ -1,11 +1,8 @@
+Here's the content for your GitHub Wiki `_Sidebar.md` file:
+
 ```markdown
 * [[Home]]
 
-### Getting Started
-
-* [[Hello World|hello]]
-
-### Data Processing
-
-* [[Data Processor|data_processor]]
+### Utilities
+* [[Logger|logger]]
 ```
