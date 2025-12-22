@@ -1,8 +1,8 @@
-Here's the content for your GitHub Wiki `_Sidebar.md` file:
+Here is the content for your `_Sidebar.md` file:
 
 ```markdown
-* [[Home]]
+[[Home]]
 
-### Utilities
-* [[Logger|logger]]
-```
+### Getting Started
+
+* [[Hello|hello]]
