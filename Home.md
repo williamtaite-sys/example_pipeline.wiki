@@ -1,1 +1,3 @@
-Welcome to the example_pipeline wiki!
+# Project Documentation (AI Generated)
+
+Welcome to the AI-generated documentation.
