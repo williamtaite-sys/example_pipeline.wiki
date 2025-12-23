@@ -1,35 +1,30 @@
-# Welcome to the Example Data Pipeline Wiki!
+Here is the `Home.md` file for your project Wiki:
 
-Welcome to the official documentation wiki for the Example Data Pipeline project. This platform is designed to be your comprehensive guide to understanding the architecture, functionality, and individual components of our system. Whether you're a developer, tester, or stakeholder, this wiki will provide the insights you need.
+--- File: Home.md ---
+# Welcome to the Project Wiki!
 
-Our project focuses on demonstrating and building a foundational data processing pipeline. We are committed to developing a scalable, maintainable, and efficient system capable of handling various data-related tasks.
+## 1. High-Level System Overview
 
----
+This Wiki serves as the central knowledge base for our **Data Processing Pipeline** project. The project is designed to establish a robust, modular, and scalable framework for handling data through various stages, from initial ingestion and cleaning to validation and orchestration. Our core objectives are to ensure data quality, provide consistent operational visibility through logging, and maintain a clear, expandable structure for future development.
 
-## 1. System Overview
+This foundational pipeline demonstrates key principles of data management, focusing on reliability and ease of maintenance within data-intensive applications.
 
-The Example Data Pipeline project is conceived as a modular and extensible system for processing data. It begins with a basic executable structure, laying the groundwork for more complex data operations. Currently, the project illustrates the core concept of an entry point for a data pipeline, with a clear roadmap for expanding its capabilities into sophisticated data ingestion, transformation, and analysis stages.
+## 2. System Architecture and Module Interactions
 
----
+The project adopts a modular architecture, promoting clear separation of concerns and enabling individual components to be developed, tested, and maintained independently. The primary modules interact to form a cohesive data processing flow:
 
-## 2. Architecture and Module Interaction
+*   **Orchestration (via `hello.py`)**: The `hello` module serves as the **foundational entry point** for the entire pipeline. While currently demonstrating a simple greeting, its ultimate purpose is to orchestrate the execution flow of the pipeline, managing the sequence of operations and coordinating tasks between specialized modules. It acts as the brain that kicks off and supervises the data processing journey.
 
-The architecture of the Example Data Pipeline is designed with future growth and clear separation of concerns in mind. It currently embodies a single, foundational module that serves as the primary entry point, intended to kickstart the pipeline's execution.
+*   **Data Quality Assurance (via `data_processor.py`)**: The `data_processor` module is dedicated to ensuring the **integrity and standardization of data**. It provides essential utilities for cleaning individual data records (e.g., trimming whitespace, standardizing keys) and validating entire datasets against predefined schema requirements (e.g., checking for the presence of mandatory fields). The `hello` module, or subsequent pipeline stages, would typically invoke functions from `data_processor` immediately after data ingestion to prepare data for further transformation or analysis.
 
-**Current Interaction (`hello.py`):**
+*   **Centralized Logging (via `logger.py`)**: The `logger` module provides a **consistent and centralized mechanism for reporting operational status**, including informational messages, warnings, and critical errors. By using the `PipelineLogger` class, all other modules (`hello`, `data_processor`, and any future additions) can log their activities in a uniform format. This is crucial for monitoring pipeline execution, debugging issues, and auditing data flows, ensuring comprehensive visibility into the system's behavior.
 
-At present, the `hello.py` module is the sole operational component, acting as the initial step in the pipeline. It's responsible for confirming the system's startup and setting the stage for subsequent data processing activities. While its current functionality is limited to a simple diagnostic output, its role is crucial as the designated starting point from which more complex data flows will emanate.
-
-**Future Vision:**
-
-As the pipeline evolves, new modules will be integrated to perform specific functions such as data extraction, cleaning, enrichment, and loading. These modules will interact in a sequence, with the `hello.py` module (or its evolved form) potentially orchestrating or initiating calls to these specialized processors. This modular approach ensures that each component can be developed, tested, and maintained independently, contributing to a robust and adaptable data processing ecosystem.
-
----
+This synergistic interaction between modules ensures that data is processed efficiently, its quality is maintained, and all operations are transparently logged, providing a solid foundation for complex data workflows.
 
 ## 3. Project Modules
 
-For detailed technical documentation on each module within the project, please refer to the links below:
+Below you will find links to the detailed documentation for each module within this project:
 
-*   [[Hello Module|hello]]
-
----
+*   [[Hello|hello]] - The entry point and orchestrator for the pipeline.
+*   [[Data Processor|data_processor]] - Responsible for cleaning and validating data records.
+*   [[Logger|logger]] - Provides centralized and consistent logging functionality.

@@ -1,108 +1,112 @@
-This document provides comprehensive technical documentation for the `data_processor.py` module.
+This document provides comprehensive technical documentation for the `data_processor.py` Python module.
 
 ---
 
-## `data_processor.py` Module Documentation
+# `data_processor.py` Documentation
 
-### 1. Module Overview
+## 1. Module Overview
 
-The `data_processor.py` module offers essential utilities designed for the robust cleaning and validation of pipeline data. It includes functions to standardize individual data records by cleaning string values and normalizing keys, and to ensure the completeness of datasets by verifying the presence of specified required fields across multiple records. This module is ideal for initial data preparation steps in data pipelines.
+The `data_processor.py` module is designed to facilitate the initial stages of data processing, specifically focusing on data cleaning and validation. It provides utility functions to standardize individual data records by cleaning their contents and ensuring that a collection of records adheres to a predefined structure by checking for the presence of essential fields. This module is crucial for maintaining data quality and consistency in data pipelines before further processing or storage.
 
-### 2. Functions
+## 2. Functions
 
----
+### `clean_record(record)`
 
-#### `clean_record(record)`
+Cleans a single data record by performing two primary operations:
+1.  It removes leading and trailing whitespace from all string values within the record.
+2.  It converts all keys in the record dictionary to lowercase.
 
-Cleans a single data record by standardizing its format. This involves removing any leading or trailing whitespace from string values and converting all dictionary keys to lowercase for consistent access.
+This function helps in standardizing the format of individual records, making them easier to process and query consistently, regardless of the original casing of keys or potential extraneous whitespace in string values.
 
-##### Parameters
+#### Parameters
 
-*   `record` (`dict`): The raw data record (a dictionary) that needs to be cleaned.
+*   `record` (dict): The raw data record to be cleaned. It is expected to be a dictionary where keys represent field names and values are the associated data.
 
-##### Return Values
+#### Return Values
 
-*   `dict`: The cleaned record, with string values stripped of whitespace and all keys converted to lowercase.
+*   `dict`: The cleaned record. All string values will have whitespace trimmed, and all keys will be converted to lowercase. Non-string values remain unchanged.
 
-##### Usage Example
+#### Usage Example
 
 ```python
 from data_processor import clean_record
 
 # Example 1: Basic cleaning
-raw_data_1 = {
-    "  Name  ": " Alice Smith ",
+raw_record_1 = {
+    " Name ": " Alice ",
     "AGE": 30,
-    "  EMAIL  ": "alice@example.com   "
+    " City ": " New York "
 }
-cleaned_data_1 = clean_record(raw_data_1)
-print(f"Cleaned Data 1: {cleaned_data_1}")
-# Expected output: {'name': 'Alice Smith', 'age': 30, 'email': 'alice@example.com'}
+cleaned_record_1 = clean_record(raw_record_1)
+print("Cleaned Record 1:", cleaned_record_1)
+# Expected Output: {'name': 'Alice', 'age': 30, 'city': 'New York'}
 
-# Example 2: Data with non-string values
-raw_data_2 = {
-    "ID": 123,
-    "  STATUS  ": " ACTIVE ",
-    "TIMESTAMP": 1678886400
+# Example 2: Record with non-string values
+raw_record_2 = {
+    "ID": " 123 ",
+    " VALUE ": 100.5,
+    " ACTIVE ": True
 }
-cleaned_data_2 = clean_record(raw_data_2)
-print(f"Cleaned Data 2: {cleaned_data_2}")
-# Expected output: {'id': 123, 'status': 'ACTIVE', 'timestamp': 1678886400}
+cleaned_record_2 = clean_record(raw_record_2)
+print("Cleaned Record 2:", cleaned_record_2)
+# Expected Output: {'id': '123', 'value': 100.5, 'active': True}
 ```
 
----
+### `validate_data(data_list, required_fields)`
 
-#### `validate_data(data_list, required_fields)`
+Checks if all records in a given list of data records contain a specified set of required fields. This function iterates through each record and verifies the presence of every field listed in `required_fields`. It collects and reports any missing fields, providing clear error messages for each identified issue.
 
-Verifies a list of data records to ensure that each record contains a specified set of required fields. This function is crucial for maintaining data integrity and ensuring that all necessary information is present before further processing.
+This function is essential for enforcing data schema compliance, ensuring that critical data points are present in all records before they are used in downstream operations.
 
-##### Parameters
+#### Parameters
 
-*   `data_list` (`list`): A list of dictionaries, where each dictionary represents a data record.
-*   `required_fields` (`list`): A list of strings, each representing a field name that must be present in every record.
+*   `data_list` (list): A list of dictionaries, where each dictionary represents a single data record.
+*   `required_fields` (list): A list of strings, where each string is the name of a field that must be present in every record within `data_list`.
 
-##### Return Values
+#### Return Values
 
 *   `tuple`: A tuple containing two elements:
-    *   `bool`: `True` if all records are valid (i.e., contain all required fields), `False` otherwise.
-    *   `list`: A list of strings, where each string is an error message indicating which record and which field is missing. This list will be empty if all records are valid.
+    *   `bool`: `True` if all records are valid (i.e., all required fields are present in all records). `False` otherwise.
+    *   `list`: A list of error messages (strings). This list will be empty if validation is successful. Each error message specifies the record index and the missing field.
 
-##### Usage Example
+#### Usage Example
 
 ```python
 from data_processor import validate_data
 
-# Example 1: Data with missing fields
-records_to_validate_1 = [
-    {'id': 1, 'name': 'Alice', 'email': 'alice@example.com'},
-    {'id': 2, 'name': 'Bob'}, # Missing 'email'
-    {'id': 3, 'email': 'charlie@example.com', 'status': 'active'} # Missing 'name', 'id'
+# Sample data
+data = [
+    {"id": "1", "name": "Alice", "email": "alice@example.com"},
+    {"id": "2", "name": "Bob", "email": "bob@example.com"},
+    {"id": "3", "name": "Charlie", "phone": "555-1234"}, # Missing 'email'
+    {"id": "4", "email": "diana@example.com"} # Missing 'name'
 ]
-required_fields_1 = ['id', 'name', 'email']
 
-is_valid_1, errors_1 = validate_data(records_to_validate_1, required_fields_1)
-print(f"Validation Result 1: Is Valid? {is_valid_1}")
-print(f"Validation Errors 1: {errors_1}")
-# Expected output:
-# Validation Result 1: Is Valid? False
-# Validation Errors 1: [
-#   'Record 1 is missing required field: email',
-#   'Record 2 is missing required field: id',
-#   'Record 2 is missing required field: name'
+# Required fields for validation
+fields_to_check = ["id", "name", "email"]
+
+# Example 1: Successful validation (hypothetical, if all were valid)
+# Let's create a valid subset
+valid_data_subset = [
+    {"id": "1", "name": "Alice", "email": "alice@example.com"},
+    {"id": "2", "name": "Bob", "email": "bob@example.com"}
+]
+is_valid_subset, errors_subset = validate_data(valid_data_subset, fields_to_check)
+print("Validation Result (Subset):")
+print(f"Is Valid: {is_valid_subset}")
+print(f"Errors: {errors_subset}\n")
+# Expected Output:
+# Is Valid: True
+# Errors: []
+
+# Example 2: Validation with errors
+is_valid, errors = validate_data(data, fields_to_check)
+print("Validation Result (Full Data):")
+print(f"Is Valid: {is_valid}")
+print(f"Errors: {errors}")
+# Expected Output:
+# Is Valid: False
+# Errors: [
+#   'Record 2 is missing required field: email',
+#   'Record 3 is missing required field: name'
 # ]
-
-# Example 2: Valid data
-records_to_validate_2 = [
-    {'product_id': 'P101', 'item_name': 'Laptop', 'price': 1200},
-    {'product_id': 'P102', 'item_name': 'Mouse', 'price': 25},
-    {'product_id': 'P103', 'item_name': 'Keyboard', 'price': 75}
-]
-required_fields_2 = ['product_id', 'item_name', 'price']
-
-is_valid_2, errors_2 = validate_data(records_to_validate_2, required_fields_2)
-print(f"\nValidation Result 2: Is Valid? {is_valid_2}")
-print(f"Validation Errors 2: {errors_2}")
-# Expected output:
-# Validation Result 2: Is Valid? True
-# Validation Errors 2: []
-```
